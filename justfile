@@ -1,31 +1,37 @@
 default:
     @just --list
 
-install:
-    uv sync --all-groups --all-extras
+audit: audit-workflows
+    uv audit --preview-features audit-command
+
+audit-workflows:
+    zizmor .github/workflows
+
+check: lint audit test
 
 format:
     uv run ruff check --fix .
     uv run ruff format .
 
+install:
+    uv sync --all-groups --all-extras
+
 lint:
     uv run ruff check .
     uv run ty check .
 
-audit:
-    uv audit --preview-features audit-command
-
-test:
-    @[ -f .no-tests ] && echo "skipping (.no-tests sentinel)" || { echo "no test command, add tests or restore .no-tests" >&2; exit 1; }
-
-check: lint test
-
-update:
-    uv lock --upgrade
-    uv run uv-upsync
+refresh: install update format check
 
 set-repository-policies:
     uv run python scripts/set_repository_policies.py
 
+test:
+    uv run pytest .
+
+update:
+    uv lock --upgrade
+    uvx uv-upsync@latest
+
 update-readme-stats:
     uv run python scripts/update_readme_stats.py
+
