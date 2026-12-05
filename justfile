@@ -1,6 +1,10 @@
 default:
     @just --list
 
+check: lint audit test
+
+refresh: install update format check
+
 audit: audit-leaks audit-workflows
     uv audit --preview-features audit-command
 
@@ -9,8 +13,6 @@ audit-leaks:
 
 audit-workflows:
     zizmor .
-
-check: lint audit test
 
 format:
     uv run ruff check --fix .
@@ -22,8 +24,6 @@ install:
 lint:
     uv run ruff check .
     uv run ty check .
-
-refresh: install update format check
 
 set-repository-policies:
     uv run python scripts/set_repository_policies.py
@@ -37,4 +37,3 @@ update:
 
 update-readme-stats:
     uv run python scripts/update_readme_stats.py
-
