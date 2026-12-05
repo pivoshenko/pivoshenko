@@ -23,6 +23,7 @@ There is no application, library, or package to import. `pyproject.toml` declare
 - linters and formatters run from the project venv via `uv run`, so the versions pinned in the `formatters` and `linters` dependency groups are the ones that run. Run `just install` first
 - `tests/` imports the scripts as top-level modules: `ini_options.pythonpath` in `[tool.pytest]` and `environment.extra-paths` in `[tool.ty]` both point at `scripts/`. `set_repository_policies` builds its client from `GH_TOKEN` at import time, so its tests set fake env vars before importing it. Tests never touch the network or the real `README.md`
 - both scripts read `GITHUB_REPOSITORY_OWNER` and `GH_TOKEN` (see `.env.example`); in Actions `GH_TOKEN` is the auto-provided `secrets.GITHUB_TOKEN`
+- To prove a change in the real script, not just in tests, use the `verify-pivoshenko` skill (`.claude/skills/verify-pivoshenko/`): `verify.sh drive readme-stats` runs `update_readme_stats.py` live against a scratch copy of `README.md` and keeps evidence in the self-ignored `.verify/`. It never runs `set_repository_policies.py`
 
 ## Scripts
 
