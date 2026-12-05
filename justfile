@@ -1,8 +1,11 @@
 default:
     @just --list
 
-audit: audit-workflows
+audit: audit-leaks audit-workflows
     uv audit --preview-features audit-command
+
+audit-leaks:
+    betterleaks git . --no-banner --redact
 
 audit-workflows:
     zizmor .
