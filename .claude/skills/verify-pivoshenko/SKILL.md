@@ -69,7 +69,7 @@ Assertions check shape, not values. A local PAT and the Actions `GITHUB_TOKEN` s
 - The repo's own `README.md` sha and `git status` are unchanged
 - The token string appears nowhere in the evidence dir
 
-Run time is dominated by one GraphQL call per year since account creation plus up to 5 pages of merged PRs. The Actions run of the same script takes about 5 seconds.
+Run time is dominated by one GraphQL call per year since account creation plus up to 5 pages of merged PRs. A local drive takes about 7 seconds, the Actions run about 5.
 
 ## Evidence
 
