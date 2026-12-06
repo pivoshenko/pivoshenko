@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+import pathlib
 
 from typing import TYPE_CHECKING
 
@@ -25,6 +26,16 @@ def _pr(owner: str, name: str, stars: int) -> dict:
             "owner": {"login": owner},
         },
     }
+
+
+def _card(stars: str, commits: str, pull_requests: str, issues: str) -> str:
+    return (
+        '<svg><text x="60">stars</text>\n'
+        f'<text id="stat-stars" x="122" font-weight="700">{stars}</text>\n'
+        f'<text id="stat-commits" x="428">{commits}</text>\n'
+        f'<text id="stat-pull-requests" x="734">{pull_requests}</text>\n'
+        f'<text id="stat-issues" x="1040">{issues}</text></svg>\n'
+    )
 
 
 def _page(nodes: list[dict], *, has_next: bool) -> dict:
@@ -149,3 +160,82 @@ def test_fetch_notable_contributions_caps_results(mocker: MockerFixture) -> None
 
     assert len(result) == update_readme_stats.NOTABLE_LIMIT
     assert result[0]["stars"] == 1_000 + count - 1
+
+
+def test_render_social_preview_rewrites_every_stat() -> None:
+    stats = update_readme_stats.Stats(stars=1_500, commits=42, pull_requests=7, issues=99_949)
+    rendered = update_readme_stats.render_social_preview(_card("0", "0", "0", "0"), stats)
+    assert rendered == _card("1.5k", "42", "7", "99.9k")
+
+
+def test_render_social_preview_is_byte_identical_for_unchanged_values() -> None:
+    card = _card("694", "18.8k", "117", "31")
+    stats = update_readme_stats.Stats(stars=694, commits=18_800, pull_requests=117, issues=31)
+    assert update_readme_stats.render_social_preview(card, stats) == card
+
+
+@pytest.mark.parametrize(
+    "card",
+    [
+        _card("0", "0", "0", "0").replace('id="stat-issues" ', ""),
+        _card("0", "0", "0", "0").replace("</svg>", '<text id="stat-stars">0</text></svg>'),
+    ],
+    ids=["missing", "duplicate"],
+)
+def test_render_social_preview_raises_without_exactly_one_node(card: str) -> None:
+    stats = update_readme_stats.Stats(stars=1, commits=1, pull_requests=1, issues=1)
+    with pytest.raises(ValueError, match="stat-"):
+        update_readme_stats.render_social_preview(card, stats)
+
+
+def test_render_social_preview_addresses_the_real_card() -> None:
+    repo = pathlib.Path(__file__).resolve().parents[1]
+    card = (repo / update_readme_stats.SOCIAL_PREVIEW_SVG).read_text()
+    stats = update_readme_stats.Stats(stars=1, commits=2, pull_requests=3, issues=4)
+    rendered = update_readme_stats.render_social_preview(card, stats)
+    for stat_id, value in (("stars", 1), ("commits", 2), ("pull-requests", 3), ("issues", 4)):
+        assert re.search(rf'<text id="stat-{stat_id}"[^>]*>{value}</text>', rendered)
+    assert update_readme_stats.render_social_preview(rendered, stats) == rendered
+
+
+def test_update_social_preview_skips_unchanged(tmp_path: Path, mocker: MockerFixture) -> None:
+    svg = tmp_path / "card.svg"
+    svg.write_text(_card("694", "18.8k", "117", "31"))
+    run = mocker.patch.object(update_readme_stats.subprocess, "run")
+    stats = update_readme_stats.Stats(stars=694, commits=18_800, pull_requests=117, issues=31)
+
+    changed = update_readme_stats.update_social_preview(str(svg), str(tmp_path / "card.png"), stats)
+
+    assert not changed
+    assert svg.read_text() == _card("694", "18.8k", "117", "31")
+    run.assert_not_called()
+
+
+def test_update_social_preview_renders_changes(tmp_path: Path, mocker: MockerFixture) -> None:
+    svg = tmp_path / "card.svg"
+    png = tmp_path / "card.png"
+    svg.write_text(_card("694", "18.8k", "117", "31"))
+    mocker.patch.object(update_readme_stats.shutil, "which", return_value="/usr/bin/rsvg-convert")
+    run = mocker.patch.object(update_readme_stats.subprocess, "run")
+    stats = update_readme_stats.Stats(stars=700, commits=18_800, pull_requests=117, issues=31)
+
+    changed = update_readme_stats.update_social_preview(str(svg), str(png), stats)
+
+    assert changed
+    assert svg.read_text() == _card("700", "18.8k", "117", "31")
+    run.assert_called_once_with(
+        ["/usr/bin/rsvg-convert", "-w", "1280", "-h", "640", str(svg), "-o", str(png)],
+        check=True,
+    )
+
+
+def test_update_social_preview_skips_missing_card(tmp_path: Path, mocker: MockerFixture) -> None:
+    run = mocker.patch.object(update_readme_stats.subprocess, "run")
+    stats = update_readme_stats.Stats(stars=1, commits=1, pull_requests=1, issues=1)
+
+    changed = update_readme_stats.update_social_preview(
+        str(tmp_path / "missing.svg"), str(tmp_path / "missing.png"), stats
+    )
+
+    assert not changed
+    run.assert_not_called()

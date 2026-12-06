@@ -36,6 +36,22 @@ jobs:
       - name: Install dependencies
         run: just install
 
+      - name: Install rsvg-convert and JetBrains Mono Nerd Font
+        env:
+          NERD_FONTS_VERSION: v3.5.1
+          NERD_FONTS_SHA256: 04d5e8f903693f9dd13e16f867e994834e681eb3c72c0d337a770dcda09010cf
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends librsvg2-bin fontconfig
+          archive="$RUNNER_TEMP/JetBrainsMono.tar.xz"
+          curl -fsSL -o "$archive" \
+            "https://github.com/ryanoasis/nerd-fonts/releases/download/$NERD_FONTS_VERSION/JetBrainsMono.tar.xz"
+          echo "$NERD_FONTS_SHA256  $archive" | sha256sum -c -
+          mkdir -p "$HOME/.local/share/fonts"
+          tar -xJf "$archive" -C "$HOME/.local/share/fonts" --wildcards 'JetBrainsMonoNerdFontMono-*.ttf'
+          fc-cache -f
+          fc-list | grep -q 'JetBrainsMono Nerd Font Mono'
+
       - name: Refresh README stats
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -45,6 +61,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add README.md
+          git add README.md assets/preview_social_dark.svg assets/preview_social_dark.png
           git commit -m "chore: update README stats" || exit 0
           git push
