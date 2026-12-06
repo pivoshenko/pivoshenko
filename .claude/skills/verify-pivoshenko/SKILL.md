@@ -5,7 +5,7 @@ description: Verify the pivoshenko GitHub profile repo's automation scripts by a
 
 # Verify Pivoshenko
 
-The repo has no server or UI. The surface is two one-shot Python CLIs that talk to the GitHub API. Only one of them is safe to drive:
+The repo has no server or UI. Its entry points are two one-shot Python CLIs that talk to the GitHub API. Only one of them is safe to drive:
 
 - `scripts/update_readme_stats.py` - read-only GraphQL queries, then rewrites three marker regions of `README.md` in the current directory. Driven by this skill, always from a scratch dir so the real `README.md` is never written
 - `scripts/set_repository_policies.py` - PATCHes and renames repositories across the whole account. Irreversible. This skill never runs it, and `verify.sh` has no way to. See `features/set-repository-policies.md`
@@ -104,7 +104,7 @@ Removes only directories under `${TMPDIR}` with the `verify-pivoshenko.` prefix.
 
 - Do not run `just update-readme-stats` or `uv run python scripts/update_readme_stats.py` from the repo root to "check quickly": it rewrites the real `README.md`, and the next scheduled run would then commit whatever it fetched
 - Do not run `just lint` as a check. Ruff is configured with `fix = true` and rewrites files. Use `uv run ruff check --no-fix .` and `uv run ty check .`
-- A missing marker is not an error in the script: `re.sub` simply matches nothing and that region stays stale with exit code 0. The drive catches it through the region assertions, `doctor` catches it up front
+- A missing marker is not an error in the script: `re.sub` matches nothing and that region stays stale with exit code 0. The drive catches it through the region assertions, `doctor` catches it up front
 - A GraphQL error raises `RuntimeError: GraphQL errors: ...` on stderr with a non-zero exit. A rate limit shows up the same way. Check `rate remaining` in `doctor` output
 - `gh` also honours an exported `GH_TOKEN`, so exporting one for `verify.sh` silently switches every `gh` recipe in `features/` to that token's identity. Run `gh` recipes in a shell without it, or check `gh auth status` first
 - The UPDATED assertion uses the UTC date at assertion time. A run straddling UTC midnight can fail it spuriously. Rerun

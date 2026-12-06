@@ -20,9 +20,9 @@ There is no application, library, or package to import. `pyproject.toml` declare
 
 `just --list` for the full set, `CONTRIBUTING.md` for what each recipe and workflow does. What neither tells you:
 
-- linters and formatters run from the project venv via `uv run`, so the versions pinned in the `formatters` and `linters` dependency groups are the ones that run. Run `just install` first
+- Linters and formatters run from the project venv via `uv run`, so the versions pinned in the `formatters` and `linters` dependency groups are the ones that run. Run `just install` first
 - `tests/` imports the scripts as top-level modules: `ini_options.pythonpath` in `[tool.pytest]` and `environment.extra-paths` in `[tool.ty]` both point at `scripts/`. `set_repository_policies` builds its client from `GH_TOKEN` at import time, so its tests set fake env vars before importing it. Tests never touch the network or the real `README.md`
-- both scripts read `GITHUB_REPOSITORY_OWNER` and `GH_TOKEN` (see `.env.example`); in Actions `GH_TOKEN` is the auto-provided `secrets.GITHUB_TOKEN`
+- Both scripts read `GITHUB_REPOSITORY_OWNER` and `GH_TOKEN` (see `.env.example`); in Actions `GH_TOKEN` is the auto-provided `secrets.GITHUB_TOKEN`
 - To prove a change in the real script, not just in tests, use the `verify-pivoshenko` skill (`.claude/skills/verify-pivoshenko/`): `verify.sh drive readme-stats` runs `update_readme_stats.py` live against a scratch copy of `README.md` and keeps evidence in the self-ignored `.verify/`. It never runs `set_repository_policies.py`
 
 ## Scripts
@@ -33,7 +33,7 @@ Both are standalone entry points guarded by `if __name__ == "__main__"`, with no
 
 `set_repository_policies.py` lists repos with `GET /user/repos`, then disables wiki, projects, and discussions on every non-fork, non-archived one and forces rebase-only merges, and renames every fork to `fork-<name>` (skipping any already prefixed). Its reach is narrower and less predictable than that sounds:
 
-- both `list_repositories()` and `list_forked_repositories()` call `/user/repos` with no `per_page` and no pagination, so they only ever see GitHub's default first page. It is not every repo on the account
+- Both `list_repositories()` and `list_forked_repositories()` call `/user/repos` with no `per_page` and no pagination, so they only ever see GitHub's default first page. It is not every repo on the account
 - `/user/repos` returns every repo the token's user can access, org and collaborator repos included, while every PATCH is hardcoded to `/repos/{GITHUB_REPOSITORY_OWNER}/{name}`. A non-owned repo in that page yields a 404 that `raise_for_status()` turns into a hard abort mid-run
 
 ## Conventions
