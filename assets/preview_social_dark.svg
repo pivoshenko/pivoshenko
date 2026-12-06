@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" font-family="'JetBrainsMono Nerd Font Mono','JetBrainsMono NFM',ui-monospace,Menlo,monospace">
-  <rect width="1280" height="640" fill="#1f1f1f"/>
+  <rect width="1280" height="640" fill="#111111"/>
   <text x="60" y="142" font-size="116" font-weight="700" fill="#f3e0ba" xml:space="preserve"><tspan fill="#f18c46">@</tspan>pivoshenko</text>
   <text x="60" y="202" font-size="30" fill="#aa9983" xml:space="preserve">Principal Engineer, <tspan fill="#f3e0ba">AI &amp; ML</tspan></text>
   <g>
