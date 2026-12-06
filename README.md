@@ -1,9 +1,3 @@
-<p align="center">
-  <a href="https://pivoshenko.dev">
-    <img alt="pivoshenko - My GitHub profile" src="https://raw.githubusercontent.com/pivoshenko/pivoshenko/main/assets/preview_social_dark.png" width="800" />
-  </a>
-</p>
-
 ## 👋 Hello There!
 
 Principal Engineer, AI & Machine Learning - fascinated by system design and software development.
