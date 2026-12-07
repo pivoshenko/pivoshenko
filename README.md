@@ -9,9 +9,9 @@ Outside of work, I enjoy cycling and playing video games to unwind.
 <!-- STATS:START -->
 ## Stats
 
-- ⭐ Stars: **694**
-- 💻 Commits: **18.8k**
-- 🔀 Pull Requests: **117**
+- ⭐ Stars: **700**
+- 💻 Commits: **19.2k**
+- 🔀 Pull Requests: **125**
 - 🐛 Issues: **31**
 <!-- STATS:END -->
 
@@ -23,13 +23,13 @@ Outside of work, I enjoy cycling and playing video games to unwind.
 - [SchemaStore/schemastore](https://github.com/SchemaStore/schemastore) ⭐ 3.9k
 - [Bogdanp/awesome-advent-of-code](https://github.com/Bogdanp/awesome-advent-of-code) ⭐ 3.2k
 - [facebookresearch/audio2photoreal](https://github.com/facebookresearch/audio2photoreal) ⭐ 2.8k
-- [dotfiles/dotfiles.github.com](https://github.com/dotfiles/dotfiles.github.com) ⭐ 1.5k
 - [bradAGI/awesome-cli-coding-agents](https://github.com/bradAGI/awesome-cli-coding-agents) ⭐ 1.5k
+- [dotfiles/dotfiles.github.com](https://github.com/dotfiles/dotfiles.github.com) ⭐ 1.5k
 - [jnmcfly/awesome-startpage](https://github.com/jnmcfly/awesome-startpage) ⭐ 1.3k
-- [JackyST0/awesome-agent-skills](https://github.com/JackyST0/awesome-agent-skills) ⭐ 672
+- [JackyST0/awesome-agent-skills](https://github.com/JackyST0/awesome-agent-skills) ⭐ 674
 - [ZhaoUncle/Awesome-Homepage](https://github.com/ZhaoUncle/Awesome-Homepage) ⭐ 275
 <!-- NOTABLE:END -->
 
 <!-- UPDATED:START -->
-*Updated: 2026-11-30*
+*Updated: 2026-12-07*
 <!-- UPDATED:END -->
