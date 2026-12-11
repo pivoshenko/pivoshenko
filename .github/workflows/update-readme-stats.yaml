@@ -1,6 +1,3 @@
-# Requires GitHub secrets
-# - GITHUB_TOKEN (auto-provided by Actions)
-
 name: Update README Stats
 
 on:
