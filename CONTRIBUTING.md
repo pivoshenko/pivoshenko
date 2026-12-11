@@ -57,29 +57,33 @@ Concrete examples, API sketches, UI mockups, or references are helpful when rele
 
 ### Local Development
 
-This project is Python (3.15) managed with [`uv`](https://github.com/astral-sh/uv), with [`just`](https://github.com/casey/just) as its task runner. Run `just --list` for the full set; these are the ones you need day to day:
+This project needs Python 3.15 managed with [`uv`](https://docs.astral.sh/uv), [betterleaks](https://github.com/betterleaks/betterleaks) and [zizmor](https://github.com/zizmorcore/zizmor) for `just audit`, and [`rsvg-convert`](https://gitlab.gnome.org/GNOME/librsvg) for `just update-readme-stats`.
 
-| Command                        | What it does                                                                  |
-| ------------------------------ | ----------------------------------------------------------------------------- |
-| `just install`                 | Installs every dependency group and extra                                     |
-| `just format`                  | Applies Ruff's autofixes and formatting in place                              |
-| `just lint`                    | Lints with Ruff and type-checks with ty                                       |
-| `just audit`                   | Runs the leak, workflow, and dependency audits                                |
-| `just audit-leaks`             | Scans the git history for leaked secrets with betterleaks                     |
-| `just audit-workflows`         | Audits `.github/workflows` with zizmor                                        |
-| `just test`                    | Runs the pytest suite with coverage                                           |
-| `just check`                   | Runs `lint`, `audit`, then `test`                                             |
-| `just refresh`                 | Runs `install`, `update`, `format`, then `check`                              |
-| `just update`                  | Upgrades the lockfile and re-syncs the pins with uv-upsync                    |
-| `just update-readme-stats`     | Refreshes the README stats and social card (needs `GH_TOKEN`, `rsvg-convert`) |
-| `just set-repository-policies` | Applies the standard settings to every repository (needs `GH_TOKEN`)          |
+This project uses [`just`](https://github.com/casey/just) as its task runner. Run `just --list` for the full set; these are the ones you need day to day:
+
+| Command | What it does |
+| --- | --- |
+| `just install` | Installs every dependency group and extra |
+| `just format` | Applies [Ruff](https://docs.astral.sh/ruff)'s autofixes and formatting in place |
+| `just lint` | Lints with Ruff and type-checks with [ty](https://docs.astral.sh/ty) |
+| `just audit` | Runs the leak, workflow, and dependency audits |
+| `just audit-leaks` | Scans the git history for leaked secrets with betterleaks |
+| `just audit-workflows` | Audits `.github/workflows` with zizmor |
+| `just test` | Runs the [pytest](https://github.com/pytest-dev/pytest) suite with coverage |
+| `just check` | Runs `lint`, `audit`, then `test` |
+| `just refresh` | Runs `install`, `update`, `format`, then `check` |
+| `just update` | Upgrades the lockfile and re-syncs the pins with [uv-upsync](https://github.com/pivoshenko/uv-upsync) |
+| `just update-readme-stats` | Refreshes the README stats and social card (needs `GH_TOKEN`, `rsvg-convert`) |
+| `just set-repository-policies` | Applies the standard settings to every repository (needs `GH_TOKEN`) |
 
 1. Fork the repository and clone your fork locally
-2. Create a branch following the [branch naming convention](#branches)
-3. Make your changes, then run `just check` and confirm it passes before opening a pull request
+2. Create a branch using the naming pattern described below
+3. Make your changes, then run `just check` before opening a pull request
 
 > [!IMPORTANT]
 > Behavioral code changes should include or update tests.
+
+What CI runs, and what the scheduled and manual workflows do, are in [`docs/deployment/ci_cd.md`](docs/deployment/ci_cd.md).
 
 ### Branches
 
@@ -88,10 +92,10 @@ Branch names follow the pattern `<type>/<short-description>` using the same type
 Examples:
 
 ```
-feat/github-token-refresh
-fix/private-repo-archive-auth
-docs/update-sync-flow-diagram
-refactor/mcps-schema-alignment
+feat/readme-notable-contributions
+fix/repository-policies-pagination
+docs/ci-cd-workflows
+refactor/readme-render-functions
 ```
 
 A branch covering multiple unrelated changes should be split. One concern per branch makes review and bisect much easier.
@@ -111,7 +115,7 @@ This project follows [Conventional Commits](https://www.conventionalcommits.org/
 ```
 
 - **type** - one of the prefixes from the table below
-- **scope** - the module, command, or area being changed (e.g. `sync`, `mcps`, `github`, `landing`, `config`); omit when the change is cross-cutting
+- **scope** - the module, command, or area being changed (e.g. `scripts`, `workflows`, `deps`, `just`, `readme`, `assets`); omit when the change is truly cross-cutting
 - **subject** - imperative mood, lowercase, no trailing period, 72 characters or fewer
 - **body** - optional; use it to explain *why*, not *what*; wrap at 72 characters
 
@@ -126,7 +130,7 @@ This project follows [Conventional Commits](https://www.conventionalcommits.org/
 | `test`     | Adding, updating, or fixing tests without changing production code                                      |
 | `chore`    | Maintenance tasks that don't affect source code or tests (dependency bumps, config tweaks, .gitignore)  |
 | `ci`       | Changes to CI/CD configuration and scripts (GitHub Actions, workflows, pipelines)                       |
-| `build`    | Changes to the build system or external dependencies (Cargo.toml, build scripts, Makefile)              |
+| `build`    | Changes to the build system or external dependencies (manifests, build scripts, justfile)               |
 | `perf`     | A code change that improves performance without altering functionality                                  |
 | `style`    | Formatting-only changes (whitespace, semicolons, linting) with no logic changes                         |
 | `design`   | Changes to visual or UI design assets and layout                                                        |
@@ -135,10 +139,10 @@ This project follows [Conventional Commits](https://www.conventionalcommits.org/
 **Examples**
 
 ```
-feat(sync): support skills source sub-directory selection
-fix(github): url-encode git refs in API tarball endpoint
-refactor(mcps): align mcps[] schema with skills[]
-docs(config): document browser URL auto-rewriting for --config
+feat(scripts): render notable contributions in the readme
+fix(scripts): skip forks already prefixed with fork-
+ci(workflows): bump setup-uv to v10.4.2
+build(deps): refresh dependencies
 ```
 
 ### Pull Requests
@@ -146,7 +150,7 @@ docs(config): document browser URL auto-rewriting for --config
 - Fill out the pull request template completely
 - Keep the pull request focused and scoped to one change set
 - Ensure tests and checks pass before requesting review
-- CI must be green before a pull request is merged. See [`docs/deployment/ci_cd.md`](docs/deployment/ci_cd.md) for what it runs
+- CI must be green before a pull request is merged
 - Update documentation when behavior or interfaces change
 - Respond to review feedback and keep the branch up to date with the target branch
 

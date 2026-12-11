@@ -14,7 +14,7 @@
 1. `README.md`, which GitHub renders on <https://github.com/pivoshenko>
 2. A pair of Python automation scripts that talk to the GitHub API: one regenerates parts of that README, the other applies account-wide repository settings
 
-There is no application, library, or package to import. `pyproject.toml` declares a project named `pivoshenko` only so `uv` has something to sync against; nothing is published.
+There is no application, library, or package to import. `pyproject.toml` declares a project named `pivoshenko` only so [`uv`](https://docs.astral.sh/uv) has something to sync against; nothing is published.
 
 ## Commands
 
@@ -27,9 +27,9 @@ There is no application, library, or package to import. `pyproject.toml` declare
 
 ## Scripts
 
-Both are standalone entry points guarded by `if __name__ == "__main__"`, with no package `__init__.py` - which is why `INP001` is in the Ruff ignore list.
+Both are standalone entry points guarded by `if __name__ == "__main__"`, with no package `__init__.py` - which is why `INP001` is in the [Ruff](https://docs.astral.sh/ruff) ignore list.
 
-`update_readme_stats.py` fetches aggregate account numbers over the GitHub GraphQL API and rewrites three marker-delimited regions of `README.md` in place (`STATS`, `NOTABLE`, `UPDATED`). It then rewrites the four `<text id="stat-*">` numbers in `assets/preview_social_dark.svg` and re-renders `assets/preview_social_dark.png` with `rsvg-convert`, only when a number changed, so quiet weeks leave both files byte-identical; a missing stat id raises, and a missing SVG is skipped with a warning. Shape of the fetch: stars paginate over owned non-fork repos, commits are summed year-by-year from account creation to now (so the count includes `restrictedContributionsCount`), and notable contributions are merged PRs into repos the user does not own, capped at `NOTABLE_MAX_PAGES` pages of 100 and filtered by `NOTABLE_MIN_STARS`.
+`update_readme_stats.py` fetches aggregate account numbers over the GitHub GraphQL API and rewrites three marker-delimited regions of `README.md` in place (`STATS`, `NOTABLE`, `UPDATED`). It then rewrites the four `<text id="stat-*">` numbers in `assets/preview_social_dark.svg` and re-renders `assets/preview_social_dark.png` with [`rsvg-convert`](https://gitlab.gnome.org/GNOME/librsvg), only when a number changed, so quiet weeks leave both files byte-identical; a missing stat id raises, and a missing SVG is skipped with a warning. Shape of the fetch: stars paginate over owned non-fork repos, commits are summed year-by-year from account creation to now (so the count includes `restrictedContributionsCount`), and notable contributions are merged PRs into repos the user does not own, capped at `NOTABLE_MAX_PAGES` pages of 100 and filtered by `NOTABLE_MIN_STARS`.
 
 `set_repository_policies.py` lists repos with `GET /user/repos`, then disables wiki, projects, and discussions on every non-fork, non-archived one and forces rebase-only merges, and renames every fork to `fork-<name>` (skipping any already prefixed). Its reach is narrower and less predictable than that sounds:
 
@@ -38,7 +38,7 @@ Both are standalone entry points guarded by `if __name__ == "__main__"`, with no
 
 ## Conventions
 
-Ruff runs with `select = ["ALL"]` and a short, deliberate ignore list; the isort settings make imports sort by line length rather than alphabetically, and `from __future__ import annotations` is a `required-imports` entry. All of it lives in `pyproject.toml` and `just format` applies it - do not hand-arrange imports.
+Ruff runs with `select = ["ALL"]` and a short, deliberate ignore list; the [isort](https://github.com/PyCQA/isort) settings make imports sort by line length rather than alphabetically, and `from __future__ import annotations` is a `required-imports` entry. All of it lives in `pyproject.toml` and `just format` applies it - do not hand-arrange imports.
 
 Modules carry a one-line `"""Module that contains the script that ..."""` header; follow that phrasing for new scripts.
 
@@ -46,4 +46,5 @@ Commit and branch conventions: see `CONTRIBUTING.md`.
 
 ## Docs
 
+- `CONTRIBUTING.md` - The contributor workflow: setup, the recipe table, branch and commit rules, the pull request gate
 - `docs/deployment/ci_cd.md` - The GitHub Actions workflows: their triggers, jobs, runners, and `GH_TOKEN` use

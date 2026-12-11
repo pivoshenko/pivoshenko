@@ -1,6 +1,6 @@
 # CI/CD
 
-This file owns the GitHub Actions workflows in `.github/workflows`: their triggers, jobs, runners, and the token they use. Local commands, the `just` recipes, and the pull request gate live in [`CONTRIBUTING.md`](../../CONTRIBUTING.md).
+This file owns the GitHub Actions workflows in `.github/workflows`: their triggers, jobs, runners, and the token they use. Local commands, the [`just`](https://github.com/casey/just) recipes, and the pull request gate live in [`CONTRIBUTING.md`](../../CONTRIBUTING.md).
 
 ## Workflows
 
@@ -14,9 +14,9 @@ This file owns the GitHub Actions workflows in `.github/workflows`: their trigge
 
 CI runs three jobs, all on `ubuntu-26.04-arm`:
 
-- `ci` installs the dependencies with uv on Python 3.15, lints the project with `just lint`, runs the uv dependency audit, then runs the pytest suite with `just test`
-- `ci-leaks` scans the full git history for leaked secrets with betterleaks (`just audit-leaks`)
-- `ci-workflows` audits the workflows with zizmor
+- `ci` installs the dependencies with [uv](https://docs.astral.sh/uv) on Python 3.15, lints the project with `just lint`, runs the uv dependency audit, then runs the [pytest](https://github.com/pytest-dev/pytest) suite with `just test`
+- `ci-leaks` scans the full git history for leaked secrets with [betterleaks](https://github.com/betterleaks/betterleaks) (`just audit-leaks`)
+- `ci-workflows` audits the workflows with [zizmor](https://github.com/zizmorcore/zizmor)
 
 ## Set Repository Policies
 
