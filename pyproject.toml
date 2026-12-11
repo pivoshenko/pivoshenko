@@ -14,8 +14,8 @@ dependencies = ["httpx~=0.29.0", "loguru~=0.8.0"]
 
 [dependency-groups]
 dev = ["ipdb~=0.13.13", "ipython~=9.19.1"]
-formatters = ["ruff~=0.17.6"]
-linters = ["ruff~=0.17.6", "ty~=1.2.0"]
+formatters = ["ruff~=0.17.7"]
+linters = ["ruff~=0.17.7", "ty~=1.4.0"]
 tests = [
   "pytest~=9.2.0",
   "pytest-cov~=7.1.0",
