@@ -89,7 +89,7 @@ Workflows live in `.github/workflows`:
 
 | Workflow | Trigger | What it does |
 | --- | --- | --- |
-| CI | Push to `main`, pull requests, `workflow_dispatch` | `ci` runs on `ubuntu-24.04-arm`; installs the dependencies with uv on Python 3.14, then lints the project, runs the uv dependency audit and runs the pytest suite with `just test`; `ci-leaks` runs on `ubuntu-24.04-arm` and scans the full git history for leaked secrets with betterleaks (`just audit-leaks`); `ci-workflows` also runs on `ubuntu-24.04-arm` and audits the workflows with zizmor |
+| CI | Push to `main`, pull requests, `workflow_dispatch` | `ci` runs on `ubuntu-26.04-arm`; installs the dependencies with uv on Python 3.14, then lints the project, runs the uv dependency audit and runs the pytest suite with `just test`; `ci-leaks` runs on `ubuntu-26.04-arm` and scans the full git history for leaked secrets with betterleaks (`just audit-leaks`); `ci-workflows` also runs on `ubuntu-26.04-arm` and audits the workflows with zizmor |
 | Set Repository Policies | `workflow_dispatch` | Single `set-repository-policies` job on `ubuntu-latest`; installs the dependencies with uv on Python 3.14, then applies the standard settings across every repository on the account using the Actions `GH_TOKEN` |
 | Update README Stats | Weekly cron (Mondays at 10:00 UTC), `workflow_dispatch` | Single `update-stats` job on `ubuntu-latest`; installs the dependencies with uv on Python 3.14, plus `librsvg2-bin` and the JetBrains Mono Nerd Font from a pinned nerd-fonts release, refreshes the stats section of `README.md` and the social preview card in `assets/` using the Actions `GH_TOKEN`, then commits and pushes the result when it changed |
 
