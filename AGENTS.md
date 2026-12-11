@@ -18,7 +18,7 @@ There is no application, library, or package to import. `pyproject.toml` declare
 
 ## Commands
 
-`just --list` for the full set, `CONTRIBUTING.md` for what each recipe and workflow does. What neither tells you:
+`just --list` for the full set, `CONTRIBUTING.md` for what each recipe does, `docs/deployment/ci_cd.md` for what each workflow runs. What none of them tells you:
 
 - Linters and formatters run from the project venv via `uv run`, so the versions pinned in the `formatters` and `linters` dependency groups are the ones that run. Run `just install` first
 - `tests/` imports the scripts as top-level modules: `ini_options.pythonpath` in `[tool.pytest]` and `environment.extra-paths` in `[tool.ty]` both point at `scripts/`. `set_repository_policies` builds its client from `GH_TOKEN` at import time, so its tests set fake env vars before importing it. Tests never touch the network or the real `README.md`
@@ -43,3 +43,7 @@ Ruff runs with `select = ["ALL"]` and a short, deliberate ignore list; the isort
 Modules carry a one-line `"""Module that contains the script that ..."""` header; follow that phrasing for new scripts.
 
 Commit and branch conventions: see `CONTRIBUTING.md`.
+
+## Docs
+
+- `docs/deployment/ci_cd.md` - The GitHub Actions workflows: their triggers, jobs, runners, and `GH_TOKEN` use

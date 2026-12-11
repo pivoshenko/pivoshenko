@@ -7,7 +7,6 @@
     - [How to Submit an Enhancement](#how-to-submit-an-enhancement)
   - [Code Contributions](#code-contributions)
     - [Local Development](#local-development)
-    - [CI/CD](#cicd)
     - [Branches](#branches)
     - [Commits](#commits)
     - [Pull Requests](#pull-requests)
@@ -35,8 +34,7 @@ Open a bug report and provide the following:
 - Relevant environment details (for example OS, runtime, browser, framework versions)
 - Logs, stack traces, screenshots, or recordings when useful
 
-If the issue is intermittent, describe how often it happens and known triggers.
-If the issue appeared after a change, mention the last known working version or commit if available.
+If the issue is intermittent, describe how often it happens and known triggers. If the issue appeared after a change, mention the last known working version or commit if available.
 
 ## Suggesting Enhancements
 
@@ -61,20 +59,20 @@ Concrete examples, API sketches, UI mockups, or references are helpful when rele
 
 This project is Python (3.15) managed with [`uv`](https://github.com/astral-sh/uv), with [`just`](https://github.com/casey/just) as its task runner. Run `just --list` for the full set; these are the ones you need day to day:
 
-| Command                        | What it does                                                                                                                                                |
-| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `just install`                 | Installs every dependency group and extra into the project environment                                                                                      |
-| `just format`                  | Rewrites the Python sources in place: applies Ruff's autofixes, including its pyupgrade rules for Python 3.15+, and formatting                              |
-| `just lint`                    | Lints the Python sources with Ruff and type-checks them with ty                                                                                             |
-| `just audit`                   | Scans the git history for leaked secrets with betterleaks, audits the workflows with zizmor, then checks the dependencies for known vulnerabilities with uv |
-| `just audit-leaks`             | Scans the git history for leaked secrets with betterleaks                                                                                                   |
-| `just audit-workflows`         | Audits `.github/workflows` for security issues with zizmor                                                                                                  |
-| `just test`                    | Runs the pytest suite in `tests/` with coverage over `scripts/`                                                                                             |
-| `just check`                   | Runs `lint`, `audit`, then `test`                                                                                                                           |
-| `just refresh`                 | Runs `install`, `update`, `format`, then `check`                                                                                                            |
-| `just update`                  | Re-pins the workflow actions, upgrades the lockfile to the newest allowed versions, then re-syncs the pins with uv-upsync                                   |
-| `just update-readme-stats`     | Refreshes the stats in `README.md` and the social preview card (SVG and PNG) via `scripts/update_readme_stats.py` (needs `GH_TOKEN`, and `rsvg-convert`)    |
-| `just set-repository-policies` | Applies the standard settings across every repository on the account via `scripts/set_repository_policies.py` (needs `GH_TOKEN`)                            |
+| Command                        | What it does                                                                  |
+| ------------------------------ | ----------------------------------------------------------------------------- |
+| `just install`                 | Installs every dependency group and extra                                     |
+| `just format`                  | Applies Ruff's autofixes and formatting in place                              |
+| `just lint`                    | Lints with Ruff and type-checks with ty                                       |
+| `just audit`                   | Runs the leak, workflow, and dependency audits                                |
+| `just audit-leaks`             | Scans the git history for leaked secrets with betterleaks                     |
+| `just audit-workflows`         | Audits `.github/workflows` with zizmor                                        |
+| `just test`                    | Runs the pytest suite with coverage                                           |
+| `just check`                   | Runs `lint`, `audit`, then `test`                                             |
+| `just refresh`                 | Runs `install`, `update`, `format`, then `check`                              |
+| `just update`                  | Upgrades the lockfile and re-syncs the pins with uv-upsync                    |
+| `just update-readme-stats`     | Refreshes the README stats and social card (needs `GH_TOKEN`, `rsvg-convert`) |
+| `just set-repository-policies` | Applies the standard settings to every repository (needs `GH_TOKEN`)          |
 
 1. Fork the repository and clone your fork locally
 2. Create a branch following the [branch naming convention](#branches)
@@ -83,22 +81,9 @@ This project is Python (3.15) managed with [`uv`](https://github.com/astral-sh/u
 > [!IMPORTANT]
 > Behavioral code changes should include or update tests.
 
-### CI/CD
-
-Workflows live in `.github/workflows`:
-
-| Workflow | Trigger | What it does |
-| --- | --- | --- |
-| CI | Push to `main`, pull requests, `workflow_dispatch` | `ci` runs on `ubuntu-26.04-arm`; installs the dependencies with uv on Python 3.15, then lints the project, runs the uv dependency audit and runs the pytest suite with `just test`; `ci-leaks` runs on `ubuntu-26.04-arm` and scans the full git history for leaked secrets with betterleaks (`just audit-leaks`); `ci-workflows` also runs on `ubuntu-26.04-arm` and audits the workflows with zizmor |
-| Set Repository Policies | `workflow_dispatch` | Single `set-repository-policies` job on `ubuntu-latest`; installs the dependencies with uv on Python 3.15, then applies the standard settings across every repository on the account using the Actions `GH_TOKEN` |
-| Update README Stats | Weekly cron (Mondays at 10:00 UTC), `workflow_dispatch` | Single `update-stats` job on `ubuntu-latest`; installs the dependencies with uv on Python 3.15, plus `librsvg2-bin` and the JetBrains Mono Nerd Font from a pinned nerd-fonts release, refreshes the stats section of `README.md` and the social preview card in `assets/` using the Actions `GH_TOKEN`, then commits and pushes the result when it changed |
-
-CI must be green before a pull request is merged.
-
 ### Branches
 
-Branch names follow the pattern `<type>/<short-description>` using the same type prefixes as commits.
-The description should be lowercase kebab-case, brief, and specific enough to identify the change at a glance.
+Branch names follow the pattern `<type>/<short-description>` using the same type prefixes as commits. The description should be lowercase kebab-case, brief, and specific enough to identify the change at a glance.
 
 Examples:
 
@@ -161,6 +146,7 @@ docs(config): document browser URL auto-rewriting for --config
 - Fill out the pull request template completely
 - Keep the pull request focused and scoped to one change set
 - Ensure tests and checks pass before requesting review
+- CI must be green before a pull request is merged. See [`docs/deployment/ci_cd.md`](docs/deployment/ci_cd.md) for what it runs
 - Update documentation when behavior or interfaces change
 - Respond to review feedback and keep the branch up to date with the target branch
 
