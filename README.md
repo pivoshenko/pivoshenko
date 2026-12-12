@@ -7,15 +7,18 @@ Over the years, I've built production ML and agentic systems for user engagement
 Outside of work, I enjoy cycling and playing video games to unwind.
 
 <!-- STATS:START -->
+
 ## Stats
 
 - ⭐ Stars: **701**
 - 💻 Commits: **19.4k**
 - 🔀 Pull Requests: **126**
 - 🐛 Issues: **32**
+
 <!-- STATS:END -->
 
 <!-- NOTABLE:START -->
+
 ## Notable Contributions
 
 - [withfig/autocomplete](https://github.com/withfig/autocomplete) ⭐ 25.2k
@@ -28,8 +31,10 @@ Outside of work, I enjoy cycling and playing video games to unwind.
 - [jnmcfly/awesome-startpage](https://github.com/jnmcfly/awesome-startpage) ⭐ 1.3k
 - [JackyST0/awesome-agent-skills](https://github.com/JackyST0/awesome-agent-skills) ⭐ 675
 - [ZhaoUncle/Awesome-Homepage](https://github.com/ZhaoUncle/Awesome-Homepage) ⭐ 275
+
 <!-- NOTABLE:END -->
 
 <!-- UPDATED:START -->
-*Updated: 2026-12-12*
+
+_Updated: 2026-12-12_
 <!-- UPDATED:END -->
