@@ -9,10 +9,10 @@ Outside of work, I enjoy cycling and playing video games to unwind.
 <!-- STATS:START -->
 ## Stats
 
-- ⭐ Stars: **700**
-- 💻 Commits: **19.2k**
-- 🔀 Pull Requests: **125**
-- 🐛 Issues: **31**
+- ⭐ Stars: **701**
+- 💻 Commits: **19.4k**
+- 🔀 Pull Requests: **126**
+- 🐛 Issues: **32**
 <!-- STATS:END -->
 
 <!-- NOTABLE:START -->
@@ -26,10 +26,10 @@ Outside of work, I enjoy cycling and playing video games to unwind.
 - [bradAGI/awesome-cli-coding-agents](https://github.com/bradAGI/awesome-cli-coding-agents) ⭐ 1.5k
 - [dotfiles/dotfiles.github.com](https://github.com/dotfiles/dotfiles.github.com) ⭐ 1.5k
 - [jnmcfly/awesome-startpage](https://github.com/jnmcfly/awesome-startpage) ⭐ 1.3k
-- [JackyST0/awesome-agent-skills](https://github.com/JackyST0/awesome-agent-skills) ⭐ 674
+- [JackyST0/awesome-agent-skills](https://github.com/JackyST0/awesome-agent-skills) ⭐ 675
 - [ZhaoUncle/Awesome-Homepage](https://github.com/ZhaoUncle/Awesome-Homepage) ⭐ 275
 <!-- NOTABLE:END -->
 
 <!-- UPDATED:START -->
-*Updated: 2026-12-07*
+*Updated: 2026-12-12*
 <!-- UPDATED:END -->
