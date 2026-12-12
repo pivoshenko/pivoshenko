@@ -22,16 +22,10 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Install just
-        uses: extractions/setup-just@v4
-
       - name: Install uv
         uses: astral-sh/setup-uv@v10.4.2
         with:
           python-version: "3.15"
-
-      - name: Install dependencies
-        run: just install
 
       - name: Install rsvg-convert and JetBrains Mono Nerd Font
         env:
@@ -52,7 +46,7 @@ jobs:
       - name: Refresh README stats
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: just update-readme-stats
+        run: uv run scripts/update_readme_stats.py
 
       - name: Commit changes
         run: |

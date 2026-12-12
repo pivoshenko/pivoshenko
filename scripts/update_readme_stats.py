@@ -1,3 +1,8 @@
+# /// script
+# requires-python = ">=3.15"
+# dependencies = ["httpx~=0.29.0", "loguru~=0.8.0"]
+# ///
+
 """Module that contains the script that updates README stats and notable contributions."""
 
 from __future__ import annotations
